@@ -31,8 +31,8 @@ export DEPSDIR  := $(BUILDDIR)
 
 CFILES   := $(foreach dir,$(SOURCE),$(notdir $(wildcard $(dir)/*.c)))
 export OFILES := $(CFILES:.c=.o)
-export INCLUDES := $(foreach dir,$(INCLUDE),-I$(CURDIR)/$(dir)) -I$(CURDIR)/$(BUILD)
-export LIBPATHS := -L$(PSL1GHT)/ppu/lib
+export INCLUDES := $(foreach dir,$(INCLUDE),-I$(CURDIR)/$(dir)) -I$(CURDIR)/$(BUILD) $(LIBPSL1GHT_INC)
+export LIBPATHS := $(LIBPSL1GHT_LIB)
 
 .PHONY: $(BUILD) clean pkg
 
