@@ -1,0 +1,29 @@
+name: Build PS3 PKG (PSL1GHT)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-pkg:
+    runs-on: ubuntu-latest
+    container:
+      image: ps3dev/ps3dev:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile with PSL1GHT
+        run: |
+          export PS3DEV=/usr/local/ps3dev
+          export PSL1GHT=$PS3DEV
+          [ -d $PS3DEV/psl1ght ] && export PSL1GHT=$PS3DEV/psl1ght
+          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PSL1GHT/host/bin
+          ls $PSL1GHT | head -30
+          make clean || true
+          make pkg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ahmed_Louay_PS3_PKG
+          path: "*.pkg"
