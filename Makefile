@@ -28,6 +28,7 @@ export OUTPUT   := $(CURDIR)/$(TARGET)
 export VPATH    := $(foreach dir,$(SOURCE),$(CURDIR)/$(dir))
 export BUILDDIR := $(CURDIR)/$(BUILD)
 export DEPSDIR  := $(BUILDDIR)
+export LD       := $(CC)
 
 CFILES   := $(foreach dir,$(SOURCE),$(notdir $(wildcard $(dir)/*.c)))
 export OFILES := $(CFILES:.c=.o)
