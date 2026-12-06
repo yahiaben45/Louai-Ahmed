@@ -9,17 +9,17 @@ jobs:
   build-pkg:
     runs-on: ubuntu-latest
     container:
-      image: ps3dev/ps3dev:latest
+      image: ghcr.io/altps3/ps3dev:latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Compile with PSL1GHT
         run: |
-          export PS3DEV=/usr/local/ps3dev
-          export PSL1GHT=$PS3DEV
-          [ -d $PS3DEV/psl1ght ] && export PSL1GHT=$PS3DEV/psl1ght
+          export PS3DEV=${PS3DEV:-/usr/local/ps3dev}
+          RULES=$(find $PS3DEV -name ppu_rules 2>/dev/null | head -1)
+          echo "ppu_rules: $RULES"
+          export PSL1GHT=$(dirname "$RULES")
           export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PSL1GHT/host/bin
-          ls $PSL1GHT | head -30
           make clean || true
           make pkg
 
